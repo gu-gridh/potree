@@ -29,6 +29,9 @@
     "rollup": "^1.31.1",
     "through": "~2.3.4"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "author": "Markus Schütz",
   "license": "BSD-2-CLAUSE"
 }

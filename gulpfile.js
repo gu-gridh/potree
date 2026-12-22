@@ -94,7 +94,7 @@ gulp.task("workers", async function(done){
 			.pipe(gulp.dest('build/potree/workers'));
 	}
 
-	gulp.src('./libs/copc/laz-perf.wasm')
+	gulp.src('./libs/copc/laz-perf.wasm', {encoding: false})
 		.pipe(gulp.dest('./build/potree/workers'));
 
 	done();
@@ -106,7 +106,7 @@ gulp.task("lazylibs", async function(done){
 
 		const libpath = lazyLibs[libname];
 
-		gulp.src([`${libpath}/**/*`])
+		gulp.src([`${libpath}/**/*`], {encoding: false})
 			.pipe(gulp.dest(`build/potree/lazylibs/${libname}`));
 	}
 
@@ -147,7 +147,7 @@ gulp.task('build',
 		async function(done){
 			gulp.src(paths.html).pipe(gulp.dest('build/potree'));
 
-			gulp.src(paths.resources).pipe(gulp.dest('build/potree/resources'));
+			gulp.src(paths.resources, {encoding: false}).pipe(gulp.dest('build/potree/resources'));
 
 			gulp.src(["LICENSE"]).pipe(gulp.dest('build/potree'));
 
